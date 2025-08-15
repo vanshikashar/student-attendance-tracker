@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">QR Codes (Today)</h3>
+<div class="row g-3">
+  {% for c in cards %}
+  <div class="col-md-4">
+    <div class="card p-3 h-100 text-center">
+      <h5>{{ c.name }}</h5>
+      <p class="text-muted">{{ c.roll }}</p>
+      <img class="img-fluid border rounded" src="/{{ c.path }}" alt="QR"/>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

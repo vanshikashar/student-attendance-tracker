@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow p-4">
+  <h3 class="mb-3">Mark Attendance</h3>
+  <form method="POST">
+    <div class="mb-4">
+      <label class="form-label">Date</label>
+      <input type="date" name="date" class="form-control" value="{{ today }}" required/>
+    </div>
+    {% for s in students %}
+      <div class="row mb-2 align-items-center">
+        <div class="col-md-6">
+          <strong>{{ s.name }}</strong> ({{ s.roll_no }})
+        </div>
+        <div class="col-md-6">
+          <select name="status_{{ s.id }}" class="form-select">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+          </select>
+        </div>
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-success mt-3">Save</button>
+  </form>
+</div>
+{% endblock %}

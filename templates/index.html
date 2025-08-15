@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+  <h1 class="mb-3">Welcome to Student Attendance Tracker</h1>
+  <p class="lead">Add students, mark attendance, search, filter, export, and use QR codes.</p>
+  <div class="mt-3">
+    <a class="btn btn-primary m-1" href="{{ url_for('add_student') }}">Add Student</a>
+    <a class="btn btn-success m-1" href="{{ url_for('mark_attendance') }}">Mark Attendance</a>
+    <a class="btn btn-info m-1" href="{{ url_for('view_attendance') }}">View Records</a>
+  </div>
+</div>
+{% endblock %}

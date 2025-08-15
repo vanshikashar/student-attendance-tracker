@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow p-4">
+  <h3 class="mb-3">Filter by Date</h3>
+  <form method="POST" class="mb-3">
+    <input type="date" name="date" class="form-control" value="{{ selected_date or '' }}" required/>
+    <button class="btn btn-info mt-2">Filter</button>
+  </form>
+  {% if records %}
+  <table class="table table-striped">
+    <thead class="table-dark">
+      <tr><th>Name</th><th>Roll No</th><th>Date</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+      <tr><td>{{ r.name }}</td><td>{{ r.roll_no }}</td><td>{{ r.date }}</td><td>{{ r.status }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+ENV/
+env/
+.venv/
+
+# SQLite database file
+attendance.db
+
+# Excel exports
+attendance_export.xlsx
+
+# QR code images folder (optional — if you generate them dynamically)
+static/qr/
+
+# VS Code settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
